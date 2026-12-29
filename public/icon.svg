@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0a0b10"/>
+  <!-- Three turn-order rows with the current one marked. Kept inside the maskable safe zone. -->
+  <path d="M104 148 L152 182 L104 216 Z" fill="#fcee0a"/>
+  <path d="M172 148 H408 V194 L386 216 H172 Z" fill="#fcee0a"/>
+  <path d="M172 232 H408 V278 L386 300 H172 Z" fill="#00e5ff"/>
+  <path d="M172 316 H360 V362 L338 384 H172 Z" fill="#ff2a6d"/>
+</svg>
