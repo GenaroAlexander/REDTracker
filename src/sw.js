@@ -32,7 +32,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches
       .open(CACHE)
-      .then((cache) => cache.match(key))
+      // ignoreVary: servers send Vary headers that would otherwise make the module
+      // script and stylesheet miss their own cached copies when offline.
+      .then((cache) => cache.match(key, { ignoreVary: true }))
       .then((hit) => hit ?? fetch(request)),
   );
 });

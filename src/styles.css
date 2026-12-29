@@ -9,6 +9,7 @@
   --app-rows: auto auto;
   --pane-overflow: visible;
   --dialog-max-height: 85dvh;
+  --tap: 48px;
 
   --bg: #07080d;
   --panel: #10131c;
@@ -32,6 +33,7 @@
     --app-rows: minmax(0, 1fr) minmax(0, 1fr);
     --pane-overflow: auto;
     --dialog-max-height: calc(50dvh - 16px);
+    --tap: clamp(44px, 6.8dvh, 48px);
   }
 }
 
@@ -42,6 +44,7 @@
   --app-rows: minmax(0, 1fr) minmax(0, 1fr);
   --pane-overflow: auto;
   --dialog-max-height: calc(50dvh - 16px);
+  --tap: clamp(44px, 6.8dvh, 48px);
 }
 
 /* Where the browser reports the hinge, put the divide exactly on it. */
@@ -330,7 +333,7 @@ button[aria-pressed='true']:not(.row) {
   }
 }
 
-@container (min-width: 700px) {
+@container (min-width: 640px) {
   .controls {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -444,7 +447,7 @@ button.next {
 
 .stepper {
   display: grid;
-  grid-template-columns: minmax(3.5em, 1fr) 48px 2.2em 48px;
+  grid-template-columns: minmax(3.5em, 1fr) var(--tap) 2.2em var(--tap);
   align-items: center;
   gap: 4px;
 }
@@ -464,7 +467,7 @@ button.next {
   grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  height: 56px;
+  height: calc(var(--tap) + 8px);
   padding: 0 8px;
   overflow: hidden;
   background: #000;
@@ -487,6 +490,12 @@ button.next {
 
 .roll[data-critical='failure'] :is(.roll__total, .roll__detail) {
   color: var(--red);
+}
+
+/* The dice column is the tallest, so it gives up a few pixels on short half-screens. */
+.dice-panel button {
+  min-height: var(--tap);
+  min-width: var(--tap);
 }
 
 /* ---------- dialogs ---------- */
