@@ -63,7 +63,7 @@ export function combatantDialog(
   const ref = numberField('REF', existing?.ref ?? 6, { required: true });
   const maxHp = numberField('Max HP', existing?.maxHp ?? 30, { required: true, min: '1' });
   const hp = numberField('Current HP', existing?.hp ?? '', { placeholder: 'max' });
-  const sp = numberField('Armor SP', existing?.sp ?? 7, { required: true, min: '0' });
+  const sp = numberField('Armor SP', existing?.sp ?? 11, { required: true, min: '0' });
   const notes = h('textarea', { rows: 2, value: existing?.notes ?? '' });
 
   const submit = (event: Event) => {
